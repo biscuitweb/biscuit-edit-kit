@@ -1,0 +1,7 @@
+engine/models/
+engine/fonts/
+.kit_cache/
+__pycache__/
+*.mp4
+*.mov
+preview.jpg
