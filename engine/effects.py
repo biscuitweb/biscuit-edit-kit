@@ -99,11 +99,11 @@ def fx_bubbles(f, M, t, d, c):
 
 def fx_storycards(f, M, t, d, c):
     cards = c['cards']
-    xs = [180, 800, 1440][:len(cards)]
+    xs = [130, 760, 1390][:len(cards)]
     for i, im in enumerate(cards):
         k = ease((t - i * .15) / .35); out = ease((t - (d - .3)) / .3)
-        y = 70 - 400 * (1 - k) - 500 * out
-        put(f, im, xs[i], y, min(1, k * 1.5) * (1 - out))
+        y = 170 - 400 * (1 - k) - 500 * out
+        put(f, im, xs[i], y, min(1, k * 1.5) * (1 - out), c.get('scale', 1.0))
     return f
 
 def fx_zoomwall(f, M, t, d, c):
@@ -322,4 +322,58 @@ def fx_orbit(f, M, t, d, c):
     out[diff] = front[diff]
     if 'skill' in c['sp']: put(out, c['sp']['skill'], (W - cw(c['sp']['skill'])) / 2, 2900, ease((t - .6) / .3))
     return out
+
+
+# ---- v2 effects (word-matched, from the DMs video)
+def fx_pickone(f, M, t, d, c):
+    out = f; cards = c['six']; pick = c.get('pick', 2)
+    a = min(1, t / .25) * (1 - ease((t - (d - .25)) / .25))
+    e = ease((t - c.get('pick_at', .3)) / .45)
+    for i in [j for j in range(len(cards)) if j != pick] + [pick]:
+        x0, y0, w0, h0 = 105 + i * 330, 90, 300, 440
+        if i == pick: x1, y1, w1, h1 = 1420, 300, 600, 880; al = a
+        else: x1, y1, w1, h1 = x0, y0 - 60, w0, h0; al = a * (1 - .75 * e)
+        x = x0 + (x1 - x0) * e; y = y0 + (y1 - y0) * e; w = int(w0 + (w1 - w0) * e); h = int(h0 + (h1 - h0) * e)
+        im = card_img(cards[i], w, h, 26, 6)
+        if i == pick and e > .5: cv2.rectangle(im, (PAD - 4, PAD - 4), (PAD + w + 16, PAD + h + 16), (255, 230, 158, 255), 10)
+        put(out, im, x, y, al)
+    return out
+
+def fx_take(f, M, t, d, c):
+    a = min(1, t / .2) * (1 - ease((t - (d - .2)) / .2))
+    blink = 1 if int(t * 3) % 2 == 0 else .55
+    put(f, c['sp']['rec'], 140, 240, a * blink)
+    k = back(t / .3)
+    sl = c['sp']['slate1' if t > c.get('tick_at', .96) else 'slate0']; put(f, sl, W - cw(sl) + PAD - 150, 220, a, .8 + .2 * k)
+    return f
+
+def fx_sendclip(f, M, t, d, c):
+    a = min(1, t / .15) * (1 - ease((t - (d - .15)) / .15))
+    chat = c['sp']['chat1' if t > .5 else 'chat0']
+    put(f, chat, (W - cw(chat)) / 2, 2900, a)
+    if t < .55:
+        k = min(1, t / .45); y = 1300 + 1600 * k * k
+        put(f, c['clipcard'], 860, y, a * (1 - max(0, (t - .42) / .13)), 1 - .5 * k)
+    return f
+
+def fx_layers(f, M, t, d, c):
+    beats = c.get('beats', [.88, 1.84, 2.56])
+    for i in range(3):
+        if t < beats[i] - .1: continue
+        k = back((t - beats[i] + .1) / .3); a = min(1, (t - beats[i] + .1) / .12) * (1 - ease((t - (d - .2)) / .2))
+        im = c['sp'][f'lay{i}']; s = .58
+        put(f, im, 150 + i * 640 - cw(im) * (1 - s) / 2, 2700 - ch(im) * (1 - s) / 2, a, s * (.85 + .15 * k))
+    return f
+
+def fx_feedback(f, M, t, d, c):
+    a = min(1, (t - .4) / .15) * (1 - ease((t - (d - .2)) / .2))
+    ra = c.get('reply_at', 1.6)
+    if t > .4: put(f, c['sp']['fb1' if t > ra else 'fb0'], (W - cw(c['sp']['fb0'])) / 2, 2860, a)
+    return f
+
+def fx_skillcard(f, M, t, d, c):
+    k = sum(t >= x for x in c.get('ticks', [.5, .9, 1.3]))
+    im = c['sp'][f'sk{k}']; a = ease(t / .3)
+    put(f, im, (W - cw(im)) / 2, 2820, a, .9 + .1 * back(t / .35))
+    return f
 

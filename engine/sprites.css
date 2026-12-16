@@ -27,3 +27,21 @@ body{margin:0;background:transparent;font-family:Inter}
 .tier{width:860px;height:560px;background:#111111e0;border-radius:30px;position:relative}
 .tl{position:absolute;left:30px;width:110px;height:110px;border-radius:18px;font:900 60px Inter;display:flex;align-items:center;justify-content:center;color:#111}
 .chip{font:600 38px Inter;color:#fff;background:#ffffff22;border:2px solid #ffffff55;border-radius:20px;padding:14px 24px;white-space:nowrap}
+
+/* v2 effects */
+
+.q{width:330px;height:270px;padding:22px;box-sizing:border-box}.q .h{font:600 24px Inter;color:#8e8e93;display:flex;align-items:center;gap:10px}
+.q .h b{display:inline-block;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#feda75,#d62976,#4f5bd5)}
+.q .t{font:700 46px Inter;color:#111;margin-top:26px;line-height:1.15}
+.xstep{width:486px;height:720px;box-sizing:border-box;border-radius:30px;background:#F1EDE7;padding:34px;position:relative;overflow:hidden}
+.step .n{font:800 120px Inter;color:#d0603a;line-height:1}.step .l{font:700 56px Inter;color:#111;margin-top:10px}
+.step img{position:absolute;left:34px;bottom:34px;width:418px;height:420px;object-fit:cover;object-position:top;border-radius:18px}
+.rec{font:700 40px Inter;color:#fff;background:#000a;border-radius:40px;padding:14px 28px;white-space:nowrap}.rec i{display:inline-block;width:26px;height:26px;border-radius:50%;background:#FF3B30;margin-right:14px;vertical-align:-3px}
+.slate{width:420px;padding:26px 30px;font:800 64px Inter;color:#111}.slate small{display:block;font:600 26px Inter;color:#888;letter-spacing:3px}
+.chat{width:900px;padding:26px 30px}.chat .in{border:2px solid #ddd;border-radius:26px;padding:22px 26px;font:500 36px Inter;color:#999;display:flex;justify-content:space-between}
+.file{display:inline-block;background:#F0EDE6;border-radius:18px;padding:12px 22px;font:600 34px Inter;color:#222;margin-bottom:16px}
+.lay{width:520px;height:640px;box-sizing:border-box;padding:28px;border-radius:30px;background:#111111e6;color:#fff;font:700 46px Inter;position:relative}
+.lay .k{font:600 26px Inter;color:#9fd3ff;letter-spacing:3px}
+.me{display:inline-block;background:#3797F0;color:#fff;border-radius:30px;border-bottom-right-radius:8px;padding:16px 26px;font:500 40px Inter}
+.cl{display:inline-block;background:#F0EDE6;color:#222;border-radius:30px;border-bottom-left-radius:8px;padding:16px 26px;font:500 40px Inter;margin-top:18px}
+.sk{padding:30px 34px;font:600 38px Inter;white-space:nowrap}.sk .row{font:500 36px Inter;color:#1E8A4C;margin-top:14px}

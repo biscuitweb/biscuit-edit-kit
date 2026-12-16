@@ -1,0 +1,303 @@
+{
+ "video": "video.mp4",
+ "out": "out.mp4",
+ "clips_dir": "clips",
+ "caption_y": 2600,
+ "background_blur": true,
+ "captions": [
+  {
+   "text": "my DMs are full of one question",
+   "start": 0.0,
+   "end": 2.5
+  },
+  {
+   "text": "how do you actually do it?",
+   "start": 2.56,
+   "end": 4.1
+  },
+  {
+   "small": "here's my",
+   "text": "exact setup",
+   "start": 4.16,
+   "end": 5.8
+  },
+  {
+   "text": "before I film anything",
+   "start": 5.84,
+   "end": 7.25
+  },
+  {
+   "text": "I tell Claude the topic",
+   "start": 7.28,
+   "end": 8.78
+  },
+  {
+   "text": "and who the video is for",
+   "start": 8.8,
+   "end": 10.3
+  },
+  {
+   "text": "Claude writes the script",
+   "start": 10.32,
+   "end": 11.66
+  },
+  {
+   "text": "with two hooks",
+   "start": 11.68,
+   "end": 12.7
+  },
+  {
+   "text": "one at the start",
+   "start": 12.72,
+   "end": 13.74
+  },
+  {
+   "text": "and one in the middle",
+   "start": 13.76,
+   "end": 14.9
+  },
+  {
+   "text": "next, it plans",
+   "start": 14.96,
+   "end": 16.3
+  },
+  {
+   "text": "every scene with me",
+   "start": 16.32,
+   "end": 17.66
+  },
+  {
+   "small": "so I know what to show",
+   "text": "before I press record",
+   "start": 17.68,
+   "end": 20.7
+  },
+  {
+   "text": "I pick my caption style",
+   "start": 20.8,
+   "end": 22.46
+  },
+  {
+   "text": "from six options",
+   "start": 22.48,
+   "end": 23.6
+  },
+  {
+   "text": "I film one take",
+   "start": 23.68,
+   "end": 25.15
+  },
+  {
+   "text": "send the clip",
+   "start": 25.2,
+   "end": 26.06
+  },
+  {
+   "text": "and say yes to the storyboard",
+   "start": 26.08,
+   "end": 27.8
+  },
+  {
+   "text": "Claude adds graphics",
+   "start": 27.84,
+   "end": 29.5
+  },
+  {
+   "text": "the sound, the cuts",
+   "start": 29.52,
+   "end": 31.0
+  },
+  {
+   "text": "if something looks wrong",
+   "start": 31.04,
+   "end": 32.38
+  },
+  {
+   "text": "I tell Claude",
+   "start": 32.4,
+   "end": 33.42
+  },
+  {
+   "text": "and the skill gets better",
+   "start": 33.44,
+   "end": 34.78
+  },
+  {
+   "text": "for next time",
+   "start": 34.8,
+   "end": 35.7
+  }
+ ],
+ "effects": [
+  {
+   "name": "bubbles",
+   "start": 0,
+   "end": 2.5,
+   "params": {
+    "questions": [
+     "how do you edit like this?",
+     "what app do you use?",
+     "is this really Claude?",
+     "can you share your setup?",
+     "how long does one video take?"
+    ]
+   }
+  },
+  {
+   "name": "storycards",
+   "start": 2.5,
+   "end": 4.12,
+   "params": {
+    "cards": [
+     {
+      "dm": "how?!"
+     },
+     {
+      "dm": "which app?"
+     },
+     {
+      "dm": "your setup?"
+     }
+    ]
+   }
+  },
+  {
+   "name": "zoomwall",
+   "start": 4.12,
+   "end": 5.84,
+   "params": {
+    "label": "ONE OF 17"
+   }
+  },
+  {
+   "name": "popout",
+   "start": 5.84,
+   "end": 7.28,
+   "params": {
+    "title_html": "Before I <i>film</i>"
+   }
+  },
+  {
+   "name": "splitview",
+   "start": 7.28,
+   "end": 9.0,
+   "params": {
+    "app": "Claude",
+    "prompt": "topic: my editing setup\nwho it's for: creators who edit for hours",
+    "reply": "Got it. Writing the script\u2026"
+   }
+  },
+  {
+   "name": "paperpage",
+   "start": 10.32,
+   "end": 14.96,
+   "params": {
+    "title": "SCRIPT",
+    "lines": [
+     {
+      "text": "HOOK 1 \u00b7 my DMs are full of one question",
+      "mark": true
+     },
+     {
+      "text": "step one \u00b7 step two \u00b7 step three"
+     },
+     {
+      "text": "HOOK 2 \u00b7 so I know what to show",
+      "mark": true
+     }
+    ],
+    "highlights": [
+     2.4,
+     3.6
+    ]
+   }
+  },
+  {
+   "name": "coverflow",
+   "start": 14.96,
+   "end": 19.0,
+   "params": {}
+  },
+  {
+   "name": "circlecut",
+   "start": 19.0,
+   "end": 20.78,
+   "params": {
+    "label": "BEFORE I PRESS"
+   }
+  },
+  {
+   "name": "pickone",
+   "start": 20.78,
+   "end": 23.66,
+   "params": {
+    "images": [
+     "clips/cap_0.png",
+     "clips/cap_1.png",
+     "clips/cap_chosen.png",
+     "clips/cap_2.png",
+     "clips/cap_3.png",
+     "clips/cap_4.png"
+    ],
+    "pick": 2,
+    "pick_at": 0.3
+   }
+  },
+  {
+   "name": "take",
+   "start": 23.66,
+   "end": 25.18,
+   "params": {
+    "tick_at": 0.96
+   }
+  },
+  {
+   "name": "sendclip",
+   "start": 25.18,
+   "end": 26.08,
+   "params": {
+    "file": "\ud83c\udfac 1216.mp4 \u00b7 raw",
+    "images": [
+     "clips/raw_frame.png"
+    ]
+   }
+  },
+  {
+   "name": "glasspanels",
+   "start": 26.08,
+   "end": 27.84,
+   "params": {
+    "title": "\u2733 Claude",
+    "text": "Storyboard ready.\nRender it?",
+    "reply": "yes",
+    "reply_at": 0.48
+   }
+  },
+  {
+   "name": "layers",
+   "start": 27.84,
+   "end": 31.04,
+   "params": {
+    "images": [
+     "clips/edited_frame.png"
+    ]
+   }
+  },
+  {
+   "name": "feedback",
+   "start": 31.04,
+   "end": 33.44,
+   "params": {
+    "reply_at": 1.6
+   }
+  },
+  {
+   "name": "skillcard",
+   "start": 33.44,
+   "end": 36,
+   "params": {
+    "skill": "biscuit-video-fx"
+   }
+  }
+ ]
+}

@@ -71,6 +71,8 @@ def build(effect, clips, S, i):
         cards = []
         for j, card in enumerate(p.get('cards', [{'title': 'TIME', 'value': '30', 'unit': 'min'}, {'clip': 0}, {'title': 'Replies', 'lines': ['how?!', 'need this']}])):
             if 'clip' in card: cards.append(card_img(clips[card['clip'] % len(clips)], 520, 480, 40, 12)); continue
+            if 'dm' in card:
+                cards.append(S.make(key(f'dm{j}'), f'<div class="card q"><div class="h"><b></b>{E(card.get("header", "New message"))}</div><div class="t">{E(card["dm"])}</div></div>')); c['scale'] = .88; continue
             body = f'<div style="font:800 96px Inter;color:#111">{E(card["value"])}<span style="font-size:44px">{E(card.get("unit", ""))}</span></div>' if 'value' in card else \
                    '<div style="font:500 28px Inter;line-height:1.75">' + '<br>'.join(E(l) for l in card.get('lines', [])) + '</div>'
             cards.append(S.make(key(f'sc{j}'), f'<div class="card sc">{E(card.get("title", ""))}{body}</div>'))
@@ -129,6 +131,43 @@ def build(effect, clips, S, i):
     elif n == 'orbit':
         c['orbit'] = [card_img(im, 300, 533, 28, 8) for im in clips[:6]]
         if p.get('card'): c['sp']['skill'] = S.make(key('card'), f'<div class="card pill">{p["card"]}</div>')
+    elif n == 'pickone':
+        six = imgs('images', clips)[:6]; c['six'] = six; c['pick'] = p.get('pick', min(2, len(six) - 1)); c['pick_at'] = p.get('pick_at', .3)
+    elif n == 'take':
+        c['sp']['rec'] = S.make(key('rec'), f'<div class="rec"><i></i>{E(p.get("rec", "REC"))}</div>')
+        lab, num, done = E(p.get('label', 'TAKE')), E(str(p.get('take', 1))), E(p.get('done', 'one take'))
+        c['sp']['slate0'] = S.make(key('s0'), f'<div class="card slate"><small>{lab}</small>{num}</div>')
+        c['sp']['slate1'] = S.make(key('s1'), f'<div class="card slate"><small>{lab}</small>{num} <span style="color:#1E8A4C">✓ {done}</span></div>')
+        c['tick_at'] = p.get('tick_at', .96)
+    elif n == 'sendclip':
+        app, file, msg = E(p.get('app', '✳ Claude')), E(p.get('file', '🎬 clip.mp4')), E(p.get('message', 'edit this in my style'))
+        hd = f'<div style="font:600 30px Inter;color:#d97757;margin-bottom:16px">{app}</div>'
+        c['sp']['chat0'] = S.make(key('c0'), f'<div class="card chat">{hd}<div class="in"><span>{E(p.get("placeholder", "Drop your clip here"))}</span><span>↑</span></div></div>')
+        c['sp']['chat1'] = S.make(key('c1'), f'<div class="card chat">{hd}<div class="file">{file}</div><div class="in"><span>{msg}</span><span style="color:#d97757">↑</span></div></div>')
+        src = imgs('images', clips)[0]; c['clipcard'] = card_img(src, 420, 746, 34, 10)
+    elif n == 'layers':
+        import math, base64
+        labels = p.get('labels', ['GRAPHICS', 'SOUND', 'CUTS']); notes = p.get('notes', ['', 'pop · whoosh · chime', 'pauses removed'])
+        shot = imgs('images', clips)[0]; ok, buf = cv2.imencode('.jpg', shot); uri = 'data:image/jpeg;base64,' + base64.b64encode(buf).decode()
+        bars = ''.join(f'<div style="display:inline-block;width:12px;margin:0 3px;height:{int(30 + 200 * abs(math.sin(i * .7) * math.sin(i * .23)))}px;background:#9EE6FF;border-radius:6px;vertical-align:middle"></div>' for i in range(30))
+        clipsrow = ''.join(f'<div style="display:inline-block;width:{w}px;height:90px;margin-right:8px;border-radius:12px;background:{col}"></div>' for w, col in [(130, '#F4B38A'), (90, '#9EE6FF'), (150, '#C9A7FF'), (60, '#F4B38A')])
+        bodies = [f'<img src="{uri}" style="width:464px;height:520px;object-fit:cover;margin-top:18px;border-radius:16px">',
+                  f'<div style="height:420px;display:flex;align-items:center;margin-top:20px">{bars}</div>',
+                  f'<div style="margin-top:120px;white-space:nowrap">{clipsrow}</div><div style="font:800 110px Inter;margin-top:60px">✂</div>']
+        for j in range(3):
+            note = f'<div style="font:500 30px Inter;color:#ccc">{E(notes[j])}</div>' if notes[j] else ''
+            c['sp'][f'lay{j}'] = S.make(key(f'l{j}'), f'<div class="lay"><div class="k">{E(labels[j])}</div>{bodies[j]}{note}</div>')
+        c['beats'] = p.get('beats', [.88, 1.84, 2.56])
+    elif n == 'feedback':
+        me = f'<div style="text-align:right"><span class="me">{E(p.get("message", "less blur, my arms look blurry"))}</span></div>'
+        c['sp']['fb0'] = S.make(key('f0'), f'<div class="card chat">{me}</div>')
+        c['sp']['fb1'] = S.make(key('f1'), f'<div class="card chat">{me}<div><span class="cl">✳ {E(p.get("reply", "Fixed. Your arms stay sharp now."))}</span></div></div>')
+        c['reply_at'] = p.get('reply_at', 1.6)
+    elif n == 'skillcard':
+        rows = p.get('rows', ['light blur ✓', 'arms stay sharp ✓', 'saved for next time ✓'])
+        for k in range(len(rows) + 1):
+            c['sp'][f'sk{k}'] = S.make(key(f'k{k}'), '<div class="card sk"><span style="background:#222;color:#fff;border-radius:12px;padding:6px 14px;font:800 28px Inter;margin-right:14px">SKILL</span>' + E(p.get('skill', 'my-video-skill')) + '<span style="color:#1E8A4C;margin-left:12px">● updated</span>' + ''.join(f'<div class="row">{E(x)}</div>' for x in rows[:k]) + '</div>')
+        c['ticks'] = p.get('ticks', [.5 + .4 * i for i in range(len(rows))])
     return c
 
 def main():

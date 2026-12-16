@@ -1,8 +1,8 @@
-# Biscuit's Edit Kit · 15 skills
+# Biscuit's Edit Kit · 21 skills
 
 Free Claude skills that edit a talking-head video for you: cards above your head, a wall of your own videos behind you, an app sliding in on top, a tier list on your chest and more. Every effect uses only **your own footage** and runs on your computer.
 
-![15 skills](docs/preview.png)
+![skills](docs/preview.png)
 
 | Skill | What it does |
 |---|---|
@@ -22,6 +22,16 @@ Free Claude skills that edit a talking-head video for you: cards above your head
 | `/threecuts` | The live clip appears in three different looks |
 | `/glasspanels` | A frosted glass panel beside you, the reply lights up |
 | bonus `/bubbles` | Question bubbles pop up around you |
+| `/pickone` | Six options above your head, the one you pick grows beside your raised hand |
+| `/take` | REC pill and a TAKE 1 card that ticks to "one take" |
+| `/sendclip` | Your raw clip drops into a chat box as a file |
+| `/layers` | Graphics, sound and cuts cards pop in on each word |
+| `/feedback` | Your correction and the fix appear as chat bubbles |
+| `/skillcard` | A skill card ticks in the rules it just saved |
+
+`/storycards` also takes DM-style question cards: `{"dm": "which app?"}`.
+
+![new skills](docs/demo_v2.jpg)
 
 ![demo](docs/demo_stills.jpg)
 
@@ -47,6 +57,7 @@ python3 engine/render.py timeline.json                   # full render
 ```
 
 ## Rules the kit follows
+- Every graphic matches the sentence it sits on.
 - Only your own footage, rooms and screenshots. Nothing is downloaded or generated.
 - Graphics never cover your face and stay away from the frame edges.
 - Your colours stay as filmed: exact bt709 conversion, light background blur that keeps your arms and hands sharp.
