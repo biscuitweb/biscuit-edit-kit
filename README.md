@@ -28,7 +28,7 @@ Free Claude skills that edit a talking-head video for you: cards above your head
 ## Setup (once)
 
 ```bash
-git clone https://github.com/<you>/biscuit-edit-kit
+git clone https://github.com/biscuitweb3/biscuit-edit-kit
 cd biscuit-edit-kit && ./setup.sh
 ```
 
