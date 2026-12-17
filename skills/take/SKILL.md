@@ -11,7 +11,7 @@ A blinking REC pill and a TAKE 1 card; the card ticks to "one take" on the word 
 Use it when you say you film in one take. Set tick_at to the word "take". One effect per sentence; time `start` to the first word of the sentence and `end` to the start of the next one.
 
 ## Engine
-This skill uses the Biscuit Edit Kit engine. If `engine/render.py` is not in the project, clone https://github.com/biscuitweb3/biscuit-edit-kit and run `./setup.sh` once.
+This skill uses the Biscuit Edit Kit engine. If `engine/render.py` is not in the project, clone https://github.com/biscuitweb/biscuit-edit-kit and run `./setup.sh` once.
 
 ## How Claude uses this skill
 1. Get word timings for the video (any speech-to-text with word timestamps).

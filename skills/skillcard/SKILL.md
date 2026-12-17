@@ -11,7 +11,7 @@ A skill card with an "updated" dot; each saved rule ticks in one by one.
 Use it on "the skill gets better for next time". Rows are the rules that were saved. One effect per sentence; time `start` to the first word of the sentence and `end` to the start of the next one.
 
 ## Engine
-This skill uses the Biscuit Edit Kit engine. If `engine/render.py` is not in the project, clone https://github.com/biscuitweb3/biscuit-edit-kit and run `./setup.sh` once.
+This skill uses the Biscuit Edit Kit engine. If `engine/render.py` is not in the project, clone https://github.com/biscuitweb/biscuit-edit-kit and run `./setup.sh` once.
 
 ## How Claude uses this skill
 1. Get word timings for the video (any speech-to-text with word timestamps).

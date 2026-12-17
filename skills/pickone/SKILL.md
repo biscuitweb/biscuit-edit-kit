@@ -11,7 +11,7 @@ Six of your options sit in a row above your head; when you raise your hand, the 
 Use it when you say you choose from several options (caption styles, covers, intros). Set pick_at to the moment your hand goes up. One effect per sentence; time `start` to the first word of the sentence and `end` to the start of the next one.
 
 ## Engine
-This skill uses the Biscuit Edit Kit engine. If `engine/render.py` is not in the project, clone https://github.com/biscuitweb3/biscuit-edit-kit and run `./setup.sh` once.
+This skill uses the Biscuit Edit Kit engine. If `engine/render.py` is not in the project, clone https://github.com/biscuitweb/biscuit-edit-kit and run `./setup.sh` once.
 
 ## How Claude uses this skill
 1. Get word timings for the video (any speech-to-text with word timestamps).
